@@ -55,13 +55,16 @@ elementsAnimes.forEach((element) => {
 // 2. L'observateur : il prévient quand un élément entre dans l'écran
 const observateur = new IntersectionObserver((entrees) => {
   entrees.forEach((entree) => {
-    if (entree.isIntersecting) {
+    const dansLEcran = entree.isIntersecting;
+    const dejaPasse = entree.boundingClientRect.top < 0;
+
+    if (dansLEcran || dejaPasse) {
       entree.target.classList.add('visible');
       observateur.unobserve(entree.target);
     }
   });
 }, {
-  threshold: 0.15,
+  threshold: 0.1,
   rootMargin: '0px 0px -40px 0px',
 });
 

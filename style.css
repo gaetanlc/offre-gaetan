@@ -186,7 +186,7 @@ p {
 .atouts {
     padding-top: 80px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
 }
 
@@ -198,7 +198,7 @@ p {
 /* ========== CARTES FORMULES ========== */
 .cartes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 }
 
@@ -304,7 +304,7 @@ p {
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
 }
 
@@ -453,21 +453,49 @@ p {
     }
 }
 
+/* ========== ÉCRANS MOYENS (petits portables, tablettes paysage) ========== */
+@media (max-width: 1024px) {
+    .cartes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* La 3e carte prend toute la largeur sous les deux autres */
+    .cartes .carte:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ========== TABLETTES ========== */
+@media (max-width: 900px) {
+    /* Menu : on cache les liens texte, on garde le bouton */
+    .nav-liens a:not(.bouton) {
+        display: none;
+    }
+
+    .etapes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 /* ========== PETITS ÉCRANS ========== */
 @media (max-width: 600px) {
+
     /* Marges générales */
     .conteneur {
         padding: 0 20px;
     }
 
+    /* Toutes les grilles passent en une colonne */
+    .atouts,
+    .cartes,
+    .etapes {
+        grid-template-columns: 1fr;
+    }
+
+    /* Menu : prénom seul + bouton compact */
     .nav {
         padding-top: 16px;
         padding-bottom: 16px;
-    }
-
-    /* Menu : on ne garde que le prénom et le bouton */
-    .nav-liens a:not(.bouton) {
-        display: none;
     }
 
     .logo span {
@@ -479,20 +507,20 @@ p {
         font-size: 14px;
     }
 
-    /* Hero : moins de vide en haut, texte un peu plus petit */
+    /* Hero : moins de vide, boutons pleine largeur */
     .hero {
         padding-top: 32px;
         padding-bottom: 64px;
         gap: 20px;
     }
 
-        .hero-boutons .bouton {
-        flex: 1 1 100%;
-        text-align: center;
-    }
-
     .hero-texte {
         font-size: 17px;
+    }
+
+    .hero-boutons .bouton {
+        flex: 1 1 100%;
+        text-align: center;
     }
 
     /* Sections : moins d'espace entre elles */
