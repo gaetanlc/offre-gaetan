@@ -198,7 +198,7 @@ p {
 /* ========== CARTES FORMULES ========== */
 .cartes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 24px;
 }
 
@@ -282,7 +282,7 @@ p {
 /* ========== OPTIONS ========== */
 .options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 24px;
     margin-top: 24px;
 }
@@ -453,6 +453,68 @@ p {
     }
 }
 
+/* ========== PETITS ÉCRANS ========== */
+@media (max-width: 600px) {
+    /* Marges générales */
+    .conteneur {
+        padding: 0 20px;
+    }
+
+    .nav {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    /* Menu : on ne garde que le prénom et le bouton */
+    .nav-liens a:not(.bouton) {
+        display: none;
+    }
+
+    .logo span {
+        display: none;
+    }
+
+    .nav-liens .bouton {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    /* Hero : moins de vide en haut, texte un peu plus petit */
+    .hero {
+        padding-top: 32px;
+        padding-bottom: 64px;
+        gap: 20px;
+    }
+
+        .hero-boutons .bouton {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .hero-texte {
+        font-size: 17px;
+    }
+
+    /* Sections : moins d'espace entre elles */
+    .section {
+        padding-top: 64px;
+    }
+
+    .atouts {
+        padding-top: 56px;
+    }
+
+    /* Cartes et contact : moins de padding interne */
+    .carte {
+        padding: 28px;
+    }
+
+    .contact {
+        padding: 32px 24px;
+        border-radius: 24px;
+    }
+}
+
 /* ========== ACCESSIBILITÉ : ANIMATIONS RÉDUITES ========== */
 /* Toujours en dernier, pour passer devant toutes les animations */
 @media (prefers-reduced-motion: reduce) {
@@ -472,7 +534,7 @@ p {
         transform: none;
     }
 
-        .js .atout,
+    .js .atout,
     .js .carte,
     .js .option,
     .js .etape,
