@@ -430,6 +430,29 @@ p {
     color: var(--accent-fonce);
 }
 
+/* ========== APPARITION AU SCROLL ========== */
+/* Même liste d'éléments que dans script.js */
+.js .atout,
+.js .carte,
+.js .option,
+.js .etape,
+.js .contact {
+    opacity: 0;
+}
+
+.js .visible {
+    opacity: 1;
+    animation: apparaitre 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--delai, 0ms);
+}
+
+@keyframes apparaitre {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+}
+
 /* ========== ACCESSIBILITÉ : ANIMATIONS RÉDUITES ========== */
 /* Toujours en dernier, pour passer devant toutes les animations */
 @media (prefers-reduced-motion: reduce) {
@@ -447,5 +470,17 @@ p {
     .carte:focus-within,
     .bouton:hover {
         transform: none;
+    }
+
+        .js .atout,
+    .js .carte,
+    .js .option,
+    .js .etape,
+    .js .contact {
+        opacity: 1;
+    }
+
+    .js .visible {
+        animation: none;
     }
 }
