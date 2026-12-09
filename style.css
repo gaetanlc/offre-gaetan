@@ -14,7 +14,7 @@
 
 /* ========== BASE ========== */
 html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
 }
 
 section[id] {
@@ -118,13 +118,19 @@ p {
     gap: 24px;
 }
 
+/* Soulignement animé : un fond de 2px qui s'étire de gauche à droite */
 .nav-liens a:not(.bouton) {
     color: var(--texte-sur-sombre);
     text-decoration: none;
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
 }
 
-.nav-liens a:not(.bouton):hover {
+.nav-liens a:not(.bouton):hover,
+.nav-liens a:not(.bouton):focus-visible {
     color: var(--clair);
+    background-size: 100% 2px;
 }
 
 /* ========== HERO ========== */
@@ -321,21 +327,6 @@ p {
     margin-bottom: 8px;
 }
 
-/* ========== ACCESSIBILITÉ : ANIMATIONS RÉDUITES ========== */
-@media (prefers-reduced-motion: reduce) {
-
-    .carte,
-    .bouton {
-        transition: none;
-    }
-
-    .carte:hover,
-    .carte:focus-within,
-    .bouton:hover {
-        transform: none;
-    }
-}
-
 /* ========== CONTACT ========== */
 .contact {
     background: var(--sombre);
@@ -404,6 +395,25 @@ p {
     cursor: pointer;
 }
 
+.formulaire button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.formulaire-message {
+    font-size: 15px;
+    min-height: 1.6em;
+}
+
+.formulaire-message--succes {
+    color: #9FE3B8;
+}
+
+.formulaire-message--erreur {
+    color: #FFB4A8;
+}
+
 /* ========== PIED DE PAGE ========== */
 .pied {
     padding-top: 40px;
@@ -420,21 +430,22 @@ p {
     color: var(--accent-fonce);
 }
 
-.formulaire-message {
-    font-size: 15px;
-    min-height: 1.6em;
-}
+/* ========== ACCESSIBILITÉ : ANIMATIONS RÉDUITES ========== */
+/* Toujours en dernier, pour passer devant toutes les animations */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-.formulaire-message--succes {
-    color: #9FE3B8;
-}
+    .carte,
+    .bouton,
+    .nav-liens a {
+        transition: none;
+    }
 
-.formulaire-message--erreur {
-    color: #FFB4A8;
-}
-
-.formulaire button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-    transform: none;
+    .carte:hover,
+    .carte:focus-within,
+    .bouton:hover {
+        transform: none;
+    }
 }
