@@ -408,3 +408,22 @@ p {
 .pied a {
   color: var(--accent-fonce);
 }
+
+.formulaire-message {
+  font-size: 15px;
+  min-height: 1.6em;
+}
+
+.formulaire-message--succes {
+  color: #9FE3B8;
+}
+
+.formulaire-message--erreur {
+  color: #FFB4A8;
+}
+
+.formulaire button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
